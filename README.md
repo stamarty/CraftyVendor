@@ -371,3 +371,8 @@ known issues are. `Bags.Simulate` only needs stack sizes and one setting, so it 
 - [docs/spec.md](docs/spec.md): the original design. The addon has grown past it, so where they differ, trust the code.
 - [docs/auctionator-integration.md](docs/auctionator-integration.md): what Auctionator offers other addons.
 - [CLAUDE.md](CLAUDE.md): working notes, written for AI coding assistants but useful to anyone.
+
+## License
+
+Public domain, under [the Unlicense](LICENSE). Use it, change it, rename it, build it into your own addon or sell it. You
+don't need to ask or give credit.
