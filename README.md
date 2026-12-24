@@ -10,7 +10,7 @@ it: buy, collect the mail, buy vendor materials, craft, sell, and see what you r
 **Contents:** [How to think about it](#how-to-think-about-it) · [Install](#install) · [First-time setup](#first-time-setup) ·
 [Quick start](#quick-start) · [The flyout](#the-flyout) · [The Batch window](#the-batch-window) ·
 [The Summary window](#the-summary-window) · [Options](#options) · [Commands](#commands) · [Known issues](#known-issues) ·
-[For developers](#for-developers)
+[Planned feature](#planned-feature-a-profit-vs-spend-slider) · [For developers](#for-developers)
 
 ## How to think about it
 
@@ -269,6 +269,36 @@ the money totals, and carry any unmatched change into the next check instead of 
 - **Other characters' bags** can't be seen, so their recipes show only the slots needed.
 - **Manual material prices** (`priceOverrides`) work, but have no screen for setting them.
 - **English only.** Text isn't set up for translation.
+
+## Planned feature: a profit vs. spend slider
+
+**Not built yet.** Crafty Vendor always recommends the peak: the most total profit, however thin the last crafts are.
+When material prices swing a lot, most of the profit comes from the cheap listings, and the rest of the spend earns very
+little. Sometimes 30% of the materials would get you 90% of the profit. A slider should let the player choose that
+trade-off: less gold tied up, less to carry and craft, for slightly less profit.
+
+A mild example, with the vendor paying 250c and 36c of vendor materials per craft:
+
+| Listings bought | Crafts | Auction house spend | Profit |
+| --- | --- | --- | --- |
+| 24 at 205c | 24 (18%) | 49s 20c (17%) | 216c (52%) |
+| + 8 at 211c, 71 at 212c | 103 (75%) | 2g 16s 60c (75%) | 382c (92%) |
+| + 34 at 213c (the peak) | 137 | 2g 89s 2c | 416c |
+
+The bigger the price swing, the better the trade.
+
+**The maths to work out.** The flyout shows an *average* price per material, and an average hides this: it can't show
+which part of the spend earns the profit. The slider has to work from the listings themselves, craft by craft.
+`Calc.FindPeak` already prices each craft that way to find where to stop, but it keeps only the final totals. A
+starting point:
+
+1. Have `Calc.FindPeak` record the running crafts, spend and profit after each craft. That is the profit curve.
+2. Let the slider set a share of the peak profit (100% is today's behaviour), and pick the fewest crafts that reach it.
+   A minimum return on the last craft (profit / cost) is another option worth trying.
+3. Run `FindPeak` again with that count as `maxCrafts`, so the shopping list, bag space and batch all follow.
+4. Show the trade plainly, for example "92% of the profit for 75% of the spend".
+
+Whole vendor bundles (`FindPeakWholeBundles`) still have to be respected, which may move the count a little.
 
 ## For developers
 
