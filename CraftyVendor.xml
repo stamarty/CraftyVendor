@@ -1,0 +1,31 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!-- Side tab on the auction house's shared tab bar (AuctionHouseFrameTabSideBar), built the same way as
+	     AllTheThings' AH tab so the two sit together and look alike. -->
+	<Frame name="CraftyVendor_Tab" virtual="true" inherits="QuestLogTabButtonTemplate">
+		<KeyValues>
+			<KeyValue key="displayMode" value="QuestLogDisplayMode.Quests" type="global" />
+			<KeyValue key="tooltipText" value="|cff33ff99Crafty Vendor" type="string" />
+		</KeyValues>
+	</Frame>
+
+	<!-- Inset behind the recipe table: the same Blizzard pieces Auctionator's Shopping tab is drawn with
+	     (its AuctionatorInsetTemplate), rebuilt here so we don't depend on Auctionator's private templates. -->
+	<Frame name="CraftyVendor_InsetTemplate" useParentLevel="true" virtual="true">
+		<KeyValues>
+			<KeyValue key="layoutType" value="InsetFrameTemplate" type="string" />
+		</KeyValues>
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture parentKey="Bg" atlas="auctionhouse-background-index">
+					<Anchors>
+						<Anchor point="TOPLEFT" />
+						<Anchor point="BOTTOMRIGHT" />
+					</Anchors>
+				</Texture>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Frame parentKey="NineSlice" useParentLevel="true" inherits="NineSlicePanelTemplate" />
+		</Frames>
+	</Frame>
+</Ui>

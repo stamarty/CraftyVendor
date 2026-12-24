@@ -1,0 +1,25 @@
+## Interface: 16001
+## Title: Crafty Vendor
+## Notes: Shows which known recipes turn a profit when you buy materials on the auction house and vendor the crafts.
+## Author: doomedcow
+## Version: 0.1.0
+## Dependencies: Auctionator
+## SavedVariables: CraftyVendorDB
+## SavedVariablesPerCharacter: CraftyVendorCharDB
+
+CraftyVendor.xml
+Calc.lua
+Core.lua
+Recipes.lua
+Prices.lua
+Bags.lua
+Merchant.lua
+Mail.lua
+Session.lua
+Products.lua
+Batch.lua
+Shopping.lua
+Flyout.lua
+Options.lua
+Workflow.lua
+Summary.lua
